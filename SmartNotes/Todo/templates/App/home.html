@@ -1,0 +1,485 @@
+<!--<!DOCTYPE html>-->
+<!--<html lang="en">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <title>Add Todo</title>-->
+<!--    <style>-->
+<!--        body {-->
+<!--            font-family: Arial, sans-serif;-->
+<!--            background-color: #f0f4f8;-->
+<!--            padding: 50px;-->
+<!--        }-->
+
+<!--        .form-container {-->
+<!--            max-width: 500px;-->
+<!--            margin: auto;-->
+<!--            background-color: white;-->
+<!--            padding: 30px;-->
+<!--            border-radius: 10px;-->
+<!--            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);-->
+<!--        }-->
+
+<!--        h1 {-->
+<!--            text-align: center;-->
+<!--            color: #2c3e50;-->
+<!--            margin-bottom: 20px;-->
+<!--        }-->
+
+<!--        input[type="text"],-->
+<!--        textarea {-->
+<!--            width: 100%;-->
+<!--            padding: 12px;-->
+<!--            margin-bottom: 15px;-->
+<!--            border: 1px solid #ccc;-->
+<!--            border-radius: 6px;-->
+<!--            font-size: 16px;-->
+<!--        }-->
+
+<!--        button {-->
+<!--            background-color: #10b981;-->
+<!--            color: white;-->
+<!--            padding: 12px 20px;-->
+<!--            border: none;-->
+<!--            border-radius: 6px;-->
+<!--            font-size: 16px;-->
+<!--            width: 100%;-->
+<!--            cursor: pointer;-->
+<!--        }-->
+
+<!--        button:hover {-->
+<!--            background-color: #059669;-->
+<!--        }-->
+
+<!--        .todo-list {-->
+<!--            margin-top: 30px;-->
+<!--        }-->
+
+<!--        .todo-item {-->
+<!--            background-color: #f8f9fa;-->
+<!--            padding: 15px;-->
+<!--            margin-bottom: 10px;-->
+<!--            border-radius: 6px;-->
+<!--            border-left: 4px solid #10b981;-->
+<!--        }-->
+
+<!--        .todo-item.completed {-->
+<!--            opacity: 0.6;-->
+<!--            border-left-color: #6b7280;-->
+<!--        }-->
+
+<!--        .todo-title {-->
+<!--            font-weight: bold;-->
+<!--            font-size: 18px;-->
+<!--            margin-bottom: 5px;-->
+<!--        }-->
+
+<!--        .todo-body {-->
+<!--            color: #6b7280;-->
+<!--            font-size: 14px;-->
+<!--        }-->
+<!--    </style>-->
+<!--</head>-->
+<!--<body>-->
+
+<!--<div class="form-container">-->
+<!--    <h1>Add New Todo</h1>-->
+<!--    <form method="POST" action="{% url 'home' %}">-->
+<!--        {% csrf_token %}-->
+<!--        <input type="text" name="title" placeholder="Enter title" required>-->
+<!--        <textarea name="body" rows="4" placeholder="Enter description" required></textarea>-->
+<!--        <button type="submit">Add Todo</button>-->
+<!--    </form>-->
+
+<!--</div>-->
+
+
+<!--</body>-->
+<!--</html>-->
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Todo App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #333;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .voice-section {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            border-radius: 15px;
+        }
+
+        .speak-btn {
+            background: linear-gradient(45deg, #ff9a9e, #fecfef);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #fff;
+            cursor: pointer;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .speak-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .speak-btn:active {
+            transform: translateY(0);
+        }
+
+        .listening {
+            background: linear-gradient(45deg, #4ecdc4, #44a08d) !important;
+            animation: pulse 1.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.05); }
+        }
+
+        .status {
+            color: #fff;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e1e8ed;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .submit-btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .todos-section {
+            margin-top: 30px;
+        }
+
+        .todos-section h2 {
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .todo-item {
+            background: #fff;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .todo-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .todo-item.completed {
+            opacity: 0.6;
+            background: #f1f3f4;
+        }
+
+        .todo-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .todo-body {
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .toggle-btn {
+            background: linear-gradient(45deg, #00b894, #00cec9);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .completed .toggle-btn {
+            background: linear-gradient(45deg, #fdcb6e, #e17055);
+        }
+
+        .no-todos {
+            text-align: center;
+            color: #999;
+            font-style: italic;
+            padding: 40px;
+        }
+
+        .error-message {
+            background: #ff7675;
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎤 Voice Todo</h1>
+            <p>Speak your todos and let AI do the writing!</p>
+        </div>
+
+        <div class="voice-section">
+            <button class="speak-btn" id="speakBtn">🎤 Speak Bro!</button>
+            <div class="status" id="status">Click the button and start speaking...</div>
+        </div>
+
+        <div class="error-message" id="errorMessage"></div>
+
+        <form class="form-container" method="POST">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="title">Todo Title:</label>
+                <input type="text" id="title" name="title" class="form-control" placeholder="Your todo title will appear here..." required>
+            </div>
+
+            <div class="form-group">
+                <label for="body">Todo Description:</label>
+                <textarea id="body" name="body" class="form-control" rows="4" placeholder="Your todo description will appear here..." required></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">💾 Save Todo</button>
+
+        </form>
+               <a href="{% url 'todos' %}" class="back-btn">Your Todos</a>
+<!--        <div class="todos-section">-->
+<!--            <h2>📝 Your Todos</h2>-->
+<!--            {% if todos %}-->
+<!--                {% for todo in todos %}-->
+<!--                <div class="todo-item {% if todo.is_completed %}completed{% endif %}">-->
+<!--                    <div class="todo-title">{{ todo.title }}</div>-->
+<!--                    <div class="todo-body">{{ todo.body }}</div>-->
+
+<!--                    <form method="POST" action="/toggle/" style="display: inline;">-->
+<!--                        {% csrf_token %}-->
+<!--                        <input type="hidden" name="todo_id" value="{{ todo.id }}">-->
+<!--                        <button type="submit" class="toggle-btn">-->
+<!--                            {% if todo.is_completed %}-->
+<!--                                ↩️ Mark Incomplete-->
+<!--                            {% else %}-->
+<!--                                ✅ Mark Complete-->
+<!--                            {% endif %}-->
+<!--                        </button>-->
+<!--                    </form>-->
+<!--                </div>-->
+<!--                {% endfor %}-->
+<!--            {% endif %}-->
+<!--        </div>-->
+    </div>
+    <script>
+        const speakBtn = document.getElementById('speakBtn');
+        const status = document.getElementById('status');
+        const titleInput = document.getElementById('title');
+        const bodyInput = document.getElementById('body');
+        const errorMessage = document.getElementById('errorMessage');
+
+        // Check if browser supports speech recognition
+        if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            const recognition = new SpeechRecognition();
+
+            recognition.continuous = true;
+            recognition.interimResults = true;
+            recognition.lang = 'en-US';
+
+            let isListening = false;
+            let speechResult = '';
+
+            speakBtn.addEventListener('click', () => {
+                if (!isListening) {
+                    recognition.start();
+                    isListening = true;
+                    speakBtn.textContent = '🛑 Stop Listening';
+                    speakBtn.classList.add('listening');
+                    status.textContent = 'Listening... Try: "Buy groceries description get milk and bread" or pause between title and details!';
+                    speechResult = '';
+                    errorMessage.style.display = 'none';
+                } else {
+                    recognition.stop();
+                }
+            });
+
+            recognition.onresult = (event) => {
+                let finalTranscript = '';
+
+                for (let i = event.resultIndex; i < event.results.length; i++) {
+                    if (event.results[i].isFinal) {
+                        finalTranscript += event.results[i][0].transcript;
+                    }
+                }
+
+                if (finalTranscript) {
+                    speechResult += finalTranscript + ' ';
+                    processAndFillForm(speechResult.trim());
+                }
+            };
+
+            recognition.onerror = (event) => {
+                console.error('Speech recognition error:', event.error);
+                showError('Speech recognition error: ' + event.error);
+                resetButton();
+            };
+
+            recognition.onend = () => {
+                resetButton();
+                if (speechResult.trim()) {
+                    status.textContent = 'Speech processed! Check your form fields.';
+                }
+            };
+
+            function processAndFillForm(text) {
+                // Method 1: Split by keywords
+                if (text.toLowerCase().includes(' description ') || text.toLowerCase().includes(' details ')) {
+                    const parts = text.toLowerCase().split(/ description | details /);
+                    titleInput.value = parts[0].trim();
+                    bodyInput.value = parts.slice(1).join(' ').trim();
+                }
+                // Method 2: Split by pause (longer than 2 seconds creates natural break)
+                else if (text.includes('.') || text.includes(',')) {
+                    const parts = text.split(/[.,]/, 2);
+                    titleInput.value = parts[0].trim();
+                    bodyInput.value = parts[1] ? parts[1].trim() : '';
+                }
+                // Method 3: First few words as title, rest as description
+                else {
+                    const words = text.split(' ');
+                    if (words.length <= 4) {
+                        titleInput.value = text;
+                        bodyInput.value = '';
+                    } else {
+                        titleInput.value = words.slice(0, 4).join(' ');
+                        bodyInput.value = words.slice(4).join(' ');
+                    }
+                }
+            }
+
+            function resetButton() {
+                isListening = false;
+                speakBtn.textContent = '🎤 Speak Bro!';
+                speakBtn.classList.remove('listening');
+            }
+
+            function showError(message) {
+                errorMessage.textContent = message;
+                errorMessage.style.display = 'block';
+            }
+
+        } else {
+            status.textContent = 'Sorry, your browser does not support speech recognition.';
+            speakBtn.disabled = true;
+        }
+    </script>
+</body>
+</html>
